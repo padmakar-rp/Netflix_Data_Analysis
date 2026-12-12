@@ -1,0 +1,732 @@
+{
+  "dataset_path": "D:\\NEW PROJECT IBM\\Netflix_Data_Analytics\\Backend\\data\\netflix_movies.csv",
+  "shape": {
+    "rows": 8807,
+    "columns": 12
+  },
+  "columns": [
+    "show_id",
+    "type",
+    "title",
+    "director",
+    "cast",
+    "country",
+    "date_added",
+    "release_year",
+    "rating",
+    "duration",
+    "listed_in",
+    "description"
+  ],
+  "schema": [
+    {
+      "column": "show_id",
+      "dtype": "str"
+    },
+    {
+      "column": "type",
+      "dtype": "str"
+    },
+    {
+      "column": "title",
+      "dtype": "str"
+    },
+    {
+      "column": "director",
+      "dtype": "str"
+    },
+    {
+      "column": "cast",
+      "dtype": "str"
+    },
+    {
+      "column": "country",
+      "dtype": "str"
+    },
+    {
+      "column": "date_added",
+      "dtype": "str"
+    },
+    {
+      "column": "release_year",
+      "dtype": "int64"
+    },
+    {
+      "column": "rating",
+      "dtype": "str"
+    },
+    {
+      "column": "duration",
+      "dtype": "str"
+    },
+    {
+      "column": "listed_in",
+      "dtype": "str"
+    },
+    {
+      "column": "description",
+      "dtype": "str"
+    }
+  ],
+  "head_5": [
+    {
+      "show_id": "s1",
+      "type": "Movie",
+      "title": "Dick Johnson Is Dead",
+      "director": "Kirsten Johnson",
+      "cast": "NaN",
+      "country": "United States",
+      "date_added": "September 25, 2021",
+      "release_year": 2020,
+      "rating": "PG-13",
+      "duration": "90 min",
+      "listed_in": "Documentaries",
+      "description": "As her father nears the end of his life, filmmaker Kirsten Johnson stages his death in inventive and comical ways to help them both face the inevitable."
+    },
+    {
+      "show_id": "s2",
+      "type": "TV Show",
+      "title": "Blood & Water",
+      "director": "NaN",
+      "cast": "Ama Qamata, Khosi Ngema, Gail Mabalane, Thabang Molaba, Dillon Windvogel, Natasha Thahane, Arno Greeff, Xolile Tshabalala, Getmore Sithole, Cindy Mahlangu, Ryle De Morny, Greteli Fincham, Sello Maake Ka-Ncube, Odwa Gwanya, Mekaila Mathys, Sandi Schultz, Duane Williams, Shamilla Miller, Patrick Mofokeng",
+      "country": "South Africa",
+      "date_added": "September 24, 2021",
+      "release_year": 2021,
+      "rating": "TV-MA",
+      "duration": "2 Seasons",
+      "listed_in": "International TV Shows, TV Dramas, TV Mysteries",
+      "description": "After crossing paths at a party, a Cape Town teen sets out to prove whether a private-school swimming star is her sister who was abducted at birth."
+    },
+    {
+      "show_id": "s3",
+      "type": "TV Show",
+      "title": "Ganglands",
+      "director": "Julien Leclercq",
+      "cast": "Sami Bouajila, Tracy Gotoas, Samuel Jouy, Nabiha Akkari, Sofia Lesaffre, Salim Kechiouche, Noureddine Farihi, Geert Van Rampelberg, Bakary Diombera",
+      "country": "NaN",
+      "date_added": "September 24, 2021",
+      "release_year": 2021,
+      "rating": "TV-MA",
+      "duration": "1 Season",
+      "listed_in": "Crime TV Shows, International TV Shows, TV Action & Adventure",
+      "description": "To protect his family from a powerful drug lord, skilled thief Mehdi and his expert team of robbers are pulled into a violent and deadly turf war."
+    },
+    {
+      "show_id": "s4",
+      "type": "TV Show",
+      "title": "Jailbirds New Orleans",
+      "director": "NaN",
+      "cast": "NaN",
+      "country": "NaN",
+      "date_added": "September 24, 2021",
+      "release_year": 2021,
+      "rating": "TV-MA",
+      "duration": "1 Season",
+      "listed_in": "Docuseries, Reality TV",
+      "description": "Feuds, flirtations and toilet talk go down among the incarcerated women at the Orleans Justice Center in New Orleans on this gritty reality series."
+    },
+    {
+      "show_id": "s5",
+      "type": "TV Show",
+      "title": "Kota Factory",
+      "director": "NaN",
+      "cast": "Mayur More, Jitendra Kumar, Ranjan Raj, Alam Khan, Ahsaas Channa, Revathi Pillai, Urvi Singh, Arun Kumar",
+      "country": "India",
+      "date_added": "September 24, 2021",
+      "release_year": 2021,
+      "rating": "TV-MA",
+      "duration": "2 Seasons",
+      "listed_in": "International TV Shows, Romantic TV Shows, TV Comedies",
+      "description": "In a city of coaching centers known to train India\u2019s finest collegiate minds, an earnest but unexceptional student and his friends navigate campus life."
+    }
+  ],
+  "tail_5": [
+    {
+      "show_id": "s8803",
+      "type": "Movie",
+      "title": "Zodiac",
+      "director": "David Fincher",
+      "cast": "Mark Ruffalo, Jake Gyllenhaal, Robert Downey Jr., Anthony Edwards, Brian Cox, Elias Koteas, Donal Logue, John Carroll Lynch, Dermot Mulroney, Chlo\u00eb Sevigny",
+      "country": "United States",
+      "date_added": "November 20, 2019",
+      "release_year": 2007,
+      "rating": "R",
+      "duration": "158 min",
+      "listed_in": "Cult Movies, Dramas, Thrillers",
+      "description": "A political cartoonist, a crime reporter and a pair of cops investigate San Francisco's infamous Zodiac Killer in this thriller based on a true story."
+    },
+    {
+      "show_id": "s8804",
+      "type": "TV Show",
+      "title": "Zombie Dumb",
+      "director": "NaN",
+      "cast": "NaN",
+      "country": "NaN",
+      "date_added": "July 1, 2019",
+      "release_year": 2018,
+      "rating": "TV-Y7",
+      "duration": "2 Seasons",
+      "listed_in": "Kids' TV, Korean TV Shows, TV Comedies",
+      "description": "While living alone in a spooky town, a young girl befriends a motley crew of zombie children with diverse personalities."
+    },
+    {
+      "show_id": "s8805",
+      "type": "Movie",
+      "title": "Zombieland",
+      "director": "Ruben Fleischer",
+      "cast": "Jesse Eisenberg, Woody Harrelson, Emma Stone, Abigail Breslin, Amber Heard, Bill Murray, Derek Graf",
+      "country": "United States",
+      "date_added": "November 1, 2019",
+      "release_year": 2009,
+      "rating": "R",
+      "duration": "88 min",
+      "listed_in": "Comedies, Horror Movies",
+      "description": "Looking to survive in a world taken over by zombies, a dorky college student teams with an urban roughneck and a pair of grifter sisters."
+    },
+    {
+      "show_id": "s8806",
+      "type": "Movie",
+      "title": "Zoom",
+      "director": "Peter Hewitt",
+      "cast": "Tim Allen, Courteney Cox, Chevy Chase, Kate Mara, Ryan Newman, Michael Cassidy, Spencer Breslin, Rip Torn, Kevin Zegers",
+      "country": "United States",
+      "date_added": "January 11, 2020",
+      "release_year": 2006,
+      "rating": "PG",
+      "duration": "88 min",
+      "listed_in": "Children & Family Movies, Comedies",
+      "description": "Dragged from civilian life, a former superhero must train a new crop of youthful saviors when the military preps for an attack by a familiar villain."
+    },
+    {
+      "show_id": "s8807",
+      "type": "Movie",
+      "title": "Zubaan",
+      "director": "Mozez Singh",
+      "cast": "Vicky Kaushal, Sarah-Jane Dias, Raaghav Chanana, Manish Chaudhary, Meghna Malik, Malkeet Rauni, Anita Shabdish, Chittaranjan Tripathy",
+      "country": "India",
+      "date_added": "March 2, 2019",
+      "release_year": 2015,
+      "rating": "TV-14",
+      "duration": "111 min",
+      "listed_in": "Dramas, International Movies, Music & Musicals",
+      "description": "A scrappy but poor boy worms his way into a tycoon's dysfunctional family, while facing his fear of music and the truth about his past."
+    }
+  ],
+  "missing_and_unique_summary": [
+    {
+      "column": "show_id",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 8807,
+      "unique_values": 8807
+    },
+    {
+      "column": "type",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 8807,
+      "unique_values": 2
+    },
+    {
+      "column": "title",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 8807,
+      "unique_values": 8804
+    },
+    {
+      "column": "director",
+      "missing_count": 2634,
+      "missing_pct": 29.908,
+      "non_null_count": 6173,
+      "unique_values": 4528
+    },
+    {
+      "column": "cast",
+      "missing_count": 825,
+      "missing_pct": 9.368,
+      "non_null_count": 7982,
+      "unique_values": 7692
+    },
+    {
+      "column": "country",
+      "missing_count": 831,
+      "missing_pct": 9.436,
+      "non_null_count": 7976,
+      "unique_values": 748
+    },
+    {
+      "column": "date_added",
+      "missing_count": 10,
+      "missing_pct": 0.114,
+      "non_null_count": 8797,
+      "unique_values": 1767
+    },
+    {
+      "column": "release_year",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 8807,
+      "unique_values": 74
+    },
+    {
+      "column": "rating",
+      "missing_count": 4,
+      "missing_pct": 0.045,
+      "non_null_count": 8803,
+      "unique_values": 17
+    },
+    {
+      "column": "duration",
+      "missing_count": 3,
+      "missing_pct": 0.034,
+      "non_null_count": 8804,
+      "unique_values": 220
+    },
+    {
+      "column": "listed_in",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 8807,
+      "unique_values": 514
+    },
+    {
+      "column": "description",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 8807,
+      "unique_values": 8775
+    }
+  ],
+  "missing_by_type": {
+    "Movie": {
+      "director": 188,
+      "cast": 475,
+      "country": 440,
+      "date_added": 0,
+      "rating": 2,
+      "duration": 3
+    },
+    "TV Show": {
+      "director": 2446,
+      "cast": 350,
+      "country": 391,
+      "date_added": 10,
+      "rating": 2,
+      "duration": 0
+    }
+  },
+  "duplicates": {
+    "exact_row_duplicates": 0,
+    "semantic_duplicate_rows_involved": 14,
+    "semantic_duplicate_pairs_count": 7,
+    "semantic_duplicate_records": [
+      {
+        "show_id": "s3963",
+        "type": "Movie",
+        "title": "15-Aug",
+        "release_year": 2019,
+        "director": "Swapnaneel Jayakar",
+        "country": "India"
+      },
+      {
+        "show_id": "s5967",
+        "type": "Movie",
+        "title": "15-Aug",
+        "release_year": 2019,
+        "director": "Swapnaneel Jayakar",
+        "country": "India"
+      },
+      {
+        "show_id": "s4523",
+        "type": "Movie",
+        "title": "22-Jul",
+        "release_year": 2018,
+        "director": "Paul Greengrass",
+        "country": "Norway, Iceland, United States"
+      },
+      {
+        "show_id": "s5966",
+        "type": "Movie",
+        "title": "22-Jul",
+        "release_year": 2018,
+        "director": "Paul Greengrass",
+        "country": "Norway, Iceland, United States"
+      },
+      {
+        "show_id": "s3372",
+        "type": "Movie",
+        "title": "Consequences",
+        "release_year": 2014,
+        "director": "Ozan A\u00e7\u0131ktan",
+        "country": "Turkey"
+      },
+      {
+        "show_id": "s6530",
+        "type": "Movie",
+        "title": "Consequences\u00a0",
+        "release_year": 2014,
+        "director": "Ozan A\u00e7\u0131ktan",
+        "country": "Turkey"
+      },
+      {
+        "show_id": "s6706",
+        "type": "Movie",
+        "title": "Esperando La Carroza",
+        "release_year": 1985,
+        "director": "Alejandro Doria",
+        "country": "Argentina"
+      },
+      {
+        "show_id": "s304",
+        "type": "Movie",
+        "title": "Esperando la carroza",
+        "release_year": 1985,
+        "director": "Alejandro Doria",
+        "country": "Argentina"
+      },
+      {
+        "show_id": "s3997",
+        "type": "TV Show",
+        "title": "Feb-09",
+        "release_year": 2018,
+        "director": "NaN",
+        "country": "NaN"
+      },
+      {
+        "show_id": "s5965",
+        "type": "TV Show",
+        "title": "Feb-09",
+        "release_year": 2018,
+        "director": "NaN",
+        "country": "NaN"
+      },
+      {
+        "show_id": "s7346",
+        "type": "Movie",
+        "title": "Love In A Puff",
+        "release_year": 2010,
+        "director": "Pang Ho-cheung",
+        "country": "Hong Kong"
+      },
+      {
+        "show_id": "s160",
+        "type": "Movie",
+        "title": "Love in a Puff",
+        "release_year": 2010,
+        "director": "Pang Ho-cheung",
+        "country": "Hong Kong"
+      },
+      {
+        "show_id": "s8023",
+        "type": "TV Show",
+        "title": "Sin Senos s\u00ed Hay Para\u00edso",
+        "release_year": 2018,
+        "director": "NaN",
+        "country": "United States, Colombia"
+      },
+      {
+        "show_id": "s1271",
+        "type": "TV Show",
+        "title": "Sin senos s\u00ed hay para\u00edso",
+        "release_year": 2018,
+        "director": "NaN",
+        "country": "United States, Colombia"
+      }
+    ]
+  },
+  "numeric_summary": {
+    "release_year": {
+      "count": 8807.0,
+      "mean": 2014.18,
+      "std": 8.82,
+      "min": 1925.0,
+      "25%": 2013.0,
+      "50%": 2017.0,
+      "75%": 2019.0,
+      "max": 2021.0
+    }
+  },
+  "categorical_summary": {
+    "show_id": {
+      "count": "8807",
+      "unique": "8807",
+      "top": "s1",
+      "freq": "1"
+    },
+    "type": {
+      "count": "8807",
+      "unique": "2",
+      "top": "Movie",
+      "freq": "6131"
+    },
+    "title": {
+      "count": "8807",
+      "unique": "8804",
+      "top": "15-Aug",
+      "freq": "2"
+    },
+    "director": {
+      "count": "6173",
+      "unique": "4528",
+      "top": "Rajiv Chilaka",
+      "freq": "19"
+    },
+    "cast": {
+      "count": "7982",
+      "unique": "7692",
+      "top": "David Attenborough",
+      "freq": "19"
+    },
+    "country": {
+      "count": "7976",
+      "unique": "748",
+      "top": "United States",
+      "freq": "2818"
+    },
+    "date_added": {
+      "count": "8797",
+      "unique": "1767",
+      "top": "January 1, 2020",
+      "freq": "109"
+    },
+    "rating": {
+      "count": "8803",
+      "unique": "17",
+      "top": "TV-MA",
+      "freq": "3207"
+    },
+    "duration": {
+      "count": "8804",
+      "unique": "220",
+      "top": "1 Season",
+      "freq": "1793"
+    },
+    "listed_in": {
+      "count": "8807",
+      "unique": "514",
+      "top": "Dramas, International Movies",
+      "freq": "362"
+    },
+    "description": {
+      "count": "8807",
+      "unique": "8775",
+      "top": "Paranormal activity at a lush, abandoned property alarms a group eager to redevelop the site, but the eerie events may not be as unearthly as they think.",
+      "freq": "4"
+    }
+  },
+  "format_checks": {
+    "date_added_with_whitespace": 88,
+    "date_added_unparseable_after_strip": 0,
+    "date_added_min": "2008-01-01",
+    "date_added_max": "2021-09-25",
+    "duration_matching_expected_regex": 8804,
+    "duration_non_null_total": 8804,
+    "movie_duration_units": {
+      "min": 6128
+    },
+    "tv_duration_units": {
+      "Season": 1793,
+      "Seasons": 883
+    }
+  },
+  "anomalies_and_unusual_values": {
+    "shifted_rating_duration_records": [
+      {
+        "show_id": "s5542",
+        "type": "Movie",
+        "title": "Louis C.K. 2017",
+        "rating": "74 min",
+        "duration": "NaN"
+      },
+      {
+        "show_id": "s5795",
+        "type": "Movie",
+        "title": "Louis C.K.: Hilarious",
+        "rating": "84 min",
+        "duration": "NaN"
+      },
+      {
+        "show_id": "s5814",
+        "type": "Movie",
+        "title": "Louis C.K.: Live at the Comedy Store",
+        "rating": "66 min",
+        "duration": "NaN"
+      }
+    ],
+    "null_rating_records": [
+      {
+        "show_id": "s5990",
+        "type": "Movie",
+        "title": "13TH: A Conversation with Oprah Winfrey & Ava DuVernay",
+        "release_year": 2017,
+        "duration": "37 min"
+      },
+      {
+        "show_id": "s6828",
+        "type": "TV Show",
+        "title": "Gargantia on the Verdurous Planet",
+        "release_year": 2013,
+        "duration": "1 Season"
+      },
+      {
+        "show_id": "s7313",
+        "type": "TV Show",
+        "title": "Little Lunch",
+        "release_year": 2015,
+        "duration": "1 Season"
+      },
+      {
+        "show_id": "s7538",
+        "type": "Movie",
+        "title": "My Honor Was Loyalty",
+        "release_year": 2015,
+        "duration": "115 min"
+      }
+    ],
+    "null_date_added_records": [
+      {
+        "show_id": "s6067",
+        "type": "TV Show",
+        "title": "A Young Doctor's Notebook and Other Stories",
+        "release_year": 2013
+      },
+      {
+        "show_id": "s6175",
+        "type": "TV Show",
+        "title": "Anthony Bourdain: Parts Unknown",
+        "release_year": 2018
+      },
+      {
+        "show_id": "s6796",
+        "type": "TV Show",
+        "title": "Frasier",
+        "release_year": 2003
+      },
+      {
+        "show_id": "s6807",
+        "type": "TV Show",
+        "title": "Friends",
+        "release_year": 2003
+      },
+      {
+        "show_id": "s6902",
+        "type": "TV Show",
+        "title": "Gunslinger Girl",
+        "release_year": 2008
+      },
+      {
+        "show_id": "s7197",
+        "type": "TV Show",
+        "title": "Kikoriki",
+        "release_year": 2010
+      },
+      {
+        "show_id": "s7255",
+        "type": "TV Show",
+        "title": "La Familia P. Luche",
+        "release_year": 2012
+      },
+      {
+        "show_id": "s7407",
+        "type": "TV Show",
+        "title": "Maron",
+        "release_year": 2016
+      },
+      {
+        "show_id": "s7848",
+        "type": "TV Show",
+        "title": "Red vs. Blue",
+        "release_year": 2015
+      },
+      {
+        "show_id": "s8183",
+        "type": "TV Show",
+        "title": "The Adventures of Figaro Pho",
+        "release_year": 2015
+      }
+    ],
+    "negative_acquisition_lag_count": 14,
+    "movie_runtime_under_15m": 16,
+    "movie_runtime_over_240m": 3
+  },
+  "encoding_and_whitespace_checks": [
+    {
+      "column": "show_id",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "type",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "title",
+      "leading_or_trailing_whitespace": 1,
+      "non_breaking_spaces_u00a0": 5,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 223
+    },
+    {
+      "column": "director",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 355
+    },
+    {
+      "column": "cast",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 1324
+    },
+    {
+      "column": "country",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "date_added",
+      "leading_or_trailing_whitespace": 88,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "rating",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "duration",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "listed_in",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 0,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 0
+    },
+    {
+      "column": "description",
+      "leading_or_trailing_whitespace": 0,
+      "non_breaking_spaces_u00a0": 9,
+      "replacement_chars_ufffd": 0,
+      "non_ascii_records": 1297
+    }
+  ]
+}

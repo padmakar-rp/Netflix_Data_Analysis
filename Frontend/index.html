@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Movies &amp; TV Shows | Content Analytics Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Dashboard Header -->
+  <header class="topbar" id="top">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">N</span>
+      <div>
+        <h1>Netflix Movies &amp; TV Shows – Analytics Dashboard</h1>
+        <p class="subtitle" id="datasetMeta">Loading processed catalog metadata...</p>
+      </div>
+    </div>
+
+    <nav class="nav-menu" aria-label="Dashboard navigation">
+      <a class="nav-link active" href="#sec-overview" data-section="dashboard">Overview</a>
+      <a class="nav-link" href="#sec-country" data-section="dashboard">Countries</a>
+      <a class="nav-link" href="#sec-genre" data-section="dashboard">Genres</a>
+      <a class="nav-link" href="#sec-yearly" data-section="dashboard">Trends</a>
+      <a class="nav-link" href="#sec-rating" data-section="dashboard">Ratings, Duration &amp; Directors</a>
+      <a class="nav-link" href="#sec-insights" data-section="dashboard">Insights</a>
+      <button class="tab-btn" type="button" data-tab="gallery">Python Charts</button>
+      <button class="tab-btn" type="button" data-tab="explorer">Catalog Explorer</button>
+    </nav>
+  </header>
+
+  <!-- Interactive Filters -->
+  <section class="filters-bar" aria-label="Catalog filters">
+    <div class="filter-group filter-search">
+      <label for="searchInput">Search Title / Director</label>
+      <input type="text" id="searchInput" placeholder="e.g., Stranger Things, Scorsese..." />
+    </div>
+    <div class="filter-group">
+      <label for="typeFilter">Format</label>
+      <select id="typeFilter">
+        <option value="All">All Formats</option>
+        <option value="Movie">Movie</option>
+        <option value="TV Show">TV Show</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="segmentFilter">Audience Segment</label>
+      <select id="segmentFilter">
+        <option value="All">All Segments</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="countryFilter">Country</label>
+      <select id="countryFilter">
+        <option value="All">All Countries</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="genreFilter">Genre</label>
+      <select id="genreFilter">
+        <option value="All">All Genres</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="yearFilter">Year Added</label>
+      <select id="yearFilter">
+        <option value="All">All Years</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button id="resetBtn" class="btn-secondary" type="button">Reset</button>
+      <button id="exportBtn" class="btn-primary" type="button">Export CSV</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner hidden"></div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="kpi-card">
+        <span class="kpi-label">Total Content</span>
+        <strong class="kpi-value" id="kpiTotal">--</strong>
+        <span class="kpi-meta" id="kpiTotalMeta">Loading catalog...</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Movies</span>
+        <strong class="kpi-value accent-red" id="kpiMovies">--</strong>
+        <span class="kpi-meta" id="kpiMoviesMeta">--</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total TV Shows</span>
+        <strong class="kpi-value accent-teal" id="kpiTvShows">--</strong>
+        <span class="kpi-meta" id="kpiTvMeta">--</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Number of Countries</span>
+        <strong class="kpi-value" id="kpiCountries">--</strong>
+        <span class="kpi-meta" id="kpiCountriesMeta">--</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Number of Genres</span>
+        <strong class="kpi-value" id="kpiGenres">--</strong>
+        <span class="kpi-meta" id="kpiGenresMeta">--</span>
+      </article>
+    </section>
+
+    <!-- Main Interactive Dashboard View -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <!-- 1. Content Overview -->
+      <section id="sec-overview" class="dash-section">
+        <div class="section-heading">
+          <h2>Content Overview</h2>
+          <p>Format volume and catalog share between Movies and TV Shows</p>
+        </div>
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Movies vs. TV Shows</h3>
+                <p class="panel-sub">Click a bar to filter by content format</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartContentBar"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Content Type Distribution</h3>
+                <p class="panel-sub">Proportional split across filtered titles</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartContentPie"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Country Analysis -->
+      <section id="sec-country" class="dash-section">
+        <div class="section-heading">
+          <h2>Country Analysis</h2>
+          <p>Top producing markets and format specialization (Movies vs. TV Shows)</p>
+        </div>
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Top 10 Content-Producing Countries</h3>
+                <p class="panel-sub">Click a country bar to filter the dashboard</p>
+              </div>
+            </div>
+            <div class="chart-box chart-tall"><canvas id="chartCountryTop10"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Country-Wise Content Comparison</h3>
+                <p class="panel-sub">Movie vs. TV Show ratio across top 8 countries</p>
+              </div>
+            </div>
+            <div class="chart-box chart-tall"><canvas id="chartCountryComparison"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Genre Analysis -->
+      <section id="sec-genre" class="dash-section">
+        <div class="section-heading">
+          <h2>Genre Analysis</h2>
+          <p>Most popular categories and format-level genre distribution</p>
+        </div>
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Most Popular Genres (Top 10)</h3>
+                <p class="panel-sub">Click a genre bar to filter titles</p>
+              </div>
+            </div>
+            <div class="chart-box chart-tall"><canvas id="chartGenreTop10"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Genre Distribution: Movies vs. TV Shows</h3>
+                <p class="panel-sub">Top 6 Movie genres vs. Top 6 TV Show genres</p>
+              </div>
+            </div>
+            <div class="chart-box chart-tall"><canvas id="chartGenreComparison"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Yearly Trends -->
+      <section id="sec-yearly" class="dash-section">
+        <div class="section-heading">
+          <h2>Yearly Trends</h2>
+          <p>Original release trajectory vs. Netflix annual addition velocity</p>
+        </div>
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Content Release Trends (2000–2021)</h3>
+                <p class="panel-sub">Titles by original release year</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartReleaseTrends"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Netflix Content Addition Trends (2012–2021)</h3>
+                <p class="panel-sub">Annual additions to the platform (through Sep 25, 2021)</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartAdditionTrends"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Rating, Duration & Director Analysis -->
+      <section id="sec-rating" class="dash-section">
+        <div class="section-heading">
+          <h2>Rating, Duration &amp; Director Analysis</h2>
+          <p>Maturity ratings, movie runtime spread, TV show season depth, and top directors</p>
+        </div>
+        <div class="two-col-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Content Maturity Ratings</h3>
+                <p class="panel-sub">Movies vs. TV Shows across top ratings</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartRatings"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Movie Duration Distribution</h3>
+                <p class="panel-sub" id="movieDurationSub">Runtime spread in minutes</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartMovieDuration"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>TV Show Seasons Distribution</h3>
+                <p class="panel-sub" id="tvSeasonSub">Season depth across series</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartTvSeasons"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Top 10 Directors</h3>
+                <p class="panel-sub" id="directorSub">Most prolific directors (excluding Unknown)</p>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartDirectors"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Key Business Insights -->
+      <section id="sec-insights" class="dash-section">
+        <div class="section-heading">
+          <h2>Key Business Insights</h2>
+          <p>Automated analytical observations computed directly from the active catalog slice</p>
+        </div>
+        <div class="insights-grid" id="insightsGrid"></div>
+      </section>
+    </section>
+
+    <!-- Python Chart Gallery View -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="section-heading">
+        <h2>Python Visualization Suite (Matplotlib &amp; Seaborn)</h2>
+        <p>Click any exported 200 DPI chart from <code>Backend/outputs/charts/</code> to inspect full screen.</p>
+      </div>
+      <div id="chartGallery" class="gallery-grid"></div>
+    </section>
+
+    <!-- Searchable Catalog Explorer View -->
+    <section id="tab-explorer" class="tab-panel">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Catalog Title Explorer</h2>
+            <p class="panel-sub" id="tableCount">Showing 0 titles</p>
+          </div>
+          <div class="pagination-controls">
+            <button id="prevPageBtn" class="btn-secondary" type="button">&laquo; Prev</button>
+            <span id="pageIndicator">Page 1 of 1</span>
+            <button id="nextPageBtn" class="btn-secondary" type="button">Next &raquo;</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="title">Title</th>
+                <th data-sort="type">Format</th>
+                <th data-sort="primary_country">Country</th>
+                <th data-sort="release_year">Released</th>
+                <th data-sort="year_added">Added</th>
+                <th data-sort="rating">Rating</th>
+                <th data-sort="duration">Duration</th>
+                <th>Genres</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Detail / Lightbox Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
